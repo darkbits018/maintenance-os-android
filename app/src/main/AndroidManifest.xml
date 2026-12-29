@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="Maintenance OS"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Nova Launcher / Android Home-Screen Widgets -->
+        <receiver
+            android:name=".widgets.TodayDialWidgetReceiver"
+            android:exported="true"
+            android:label="Maintenance OS — Today % Dial (2x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_dial_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.HabitsChecklistWidgetReceiver"
+            android:exported="true"
+            android:label="Maintenance OS — Habits Checklist (4x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_habits_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.SavingsGoalWidgetReceiver"
+            android:exported="true"
+            android:label="Maintenance OS — Savings Goal (2x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_savings_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.FullBentoWidgetReceiver"
+            android:exported="true"
+            android:label="Maintenance OS — Full Bento (4x4)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_full_bento_info" />
+        </receiver>
+
+    </application>
+</manifest>
